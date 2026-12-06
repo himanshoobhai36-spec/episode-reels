@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Episode Reels</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <header class="header">
+    <div class="brand">
+      <div class="logo">
+        <i class="fas fa-play"></i>
+      </div>
+      <div>
+        <h1>Episode <span>Reels</span></h1>
+        <p>Watch • Enjoy • Subscribe</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button onclick="toggleSearch()">
+        <i class="fas fa-search"></i>
+      </button>
+      <button onclick="showMessage('Notifications')">
+        <i class="far fa-bell"></i>
+      </button>
+    </div>
+  </header>
+  <button class="admin-upload-btn"
+  onclick="openUploadPanel()">
+  <i class="fas fa-cloud-upload-alt"></i>
+  Upload Episode
+</button>
+
+  <div id="searchBox" class="search-box hidden">
+    <input id="searchInput"
+      type="text"
+      placeholder="Search episodes..."
+      oninput="searchEpisodes()">
+  </div>
+
+  <nav class="top-tabs" id="topTabs">
+    <button class="active" onclick="filterTop('Popular',this)">
+      🔥 Popular
+    </button>
+    <button onclick="filterTop('Dubbed',this)">
+      🌍 Dubbed
+    </button>
+    <button onclick="filterTop('Hindi',this)">
+      🇮🇳 Hindi
+    </button>
+    <button onclick="filterTop('English',this)">
+      🇺🇸 English
+    </button>
+    <button onclick="filterTop('Comedy',this)">
+      😂 Comedy
+    </button>
+  </nav>
+  <section id="uploadPanel" class="upload-panel hidden">
+
+  <div class="upload-header">
+    <h2>Upload Episode</h2>
+    <button onclick="closeUploadPanel()">✕</button>
+  </div>
+
+  <form id="uploadForm">
+
+    <label>Episode Title</label>
+    <input id="uploadTitle"
+      type="text"
+      placeholder="Enter episode title"
+      required>
+
+    <label>Description</label>
+    <textarea id="uploadDescription"
+      placeholder="Episode description"></textarea>
+
+    <label>Category</label>
+    <select id="uploadCategory">
+      <option>Comedy</option>
+      <option>Action</option>
+      <option>Romance</option>
+      <option>Horror</option>
+      <option>Drama</option>
+      <option>Kids</option>
+      <option>Animal</option>
+      <option>Fantasy</option>
+    </select>
+
+    <label>Language</label>
+    <select id="uploadLanguage">
+      <option>Hindi</option>
+      <option>English</option>
+      <option>Dubbed</option>
+      <option>Bhojpuri</option>
+    </select>
+
+    <label>Episode Thumbnail</label>
+    <input id="uploadThumbnail"
+      type="file"
+      accept="image/*"
+      required>
+
+    <label>Episode Video</label>
+    <input id="uploadVideo"
+      type="file"
+      accept="video/*"
+      required>
+
+    <button type="submit" class="upload-submit">
+      Upload Episode
+    </button>
+
+  </form>
+
+</section>
+  <main>
+
+    <!-- HERO SLIDER -->
+    <section class="hero-section">
+      <div class="slider" id="slider">
+
+        <div class="slide active"
+          style="background-image:url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=900&q=80')">
+
+          <div class="slide-content">
+            <span class="tag">NEW EPISODE</span>
+            <h2>Episode<br>Reels</h2>
+            <p>Watch Full Episode</p>
+            <span class="duration">3–10 Minutes</span>
+            <button class="play-btn"
+  onclick="openFeaturedEpisode(0)">
+  <i class="fas fa-play"></i> Play Now
+</button>
+          </div>
+        </div>
+
+        <div class="slide"
+          style="background-image:url('https://images.unsplash.com/photo-1516627145497-ae6968895b74?auto=format&fit=crop&w=900&q=80')">
+
+          <div class="slide-content">
+            <span class="tag">TRENDING</span>
+            <h2>Funny<br>Family</h2>
+            <p>Comedy Episodes</p>
+            <span class="duration">3–10 Minutes</span>
+            <button class="play-btn"
+              onclick="openFeaturedEpisode(1)">
+              <i class="fas fa-play"></i> Play Now
+            </button>
+          </div>
+        </div>
+
+        <div class="slide"
+          style="background-image:url('https://images.unsplash.com/photo-1476231682828-37e571bc172f?auto=format&fit=crop&w=900&q=80')">
+
+          <div class="slide-content">
+            <span class="tag">EXCLUSIVE</span>
+            <h2>New<br>Adventure</h2>
+            <p>Enjoy Your Favorite Story</p>
+            <span class="duration">3–10 Minutes</span>
+            <button class="play-btn"
+              onclick="openFeaturedEpisode(2)">
+              <i class="fas fa-play"></i> Play Now
+            </button>
+          </div>
+        </div>
+
+        <button class="slider-arrow prev"
+          onclick="changeSlide(-1)">❮</button>
+
+        <button class="slider-arrow next"
+          onclick="changeSlide(1)">❯</button>
+      </div>
+
+      <div class="dots" id="dots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section class="section">
+      <div class="section-heading">
+        <h2><span></span> Categories</h2>
+        <button onclick="showMessage('All Categories')">
+          See All <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="category-list">
+        <button onclick="filterCategory('Action')">
+          <span>🎬</span>Action
+        </button>
+        <button onclick="filterCategory('Romance')">
+          <span>💗</span>Romance
+        </button>
+        <button onclick="filterCategory('Comedy')">
+          <span>😂</span>Comedy
+        </button>
+        <button onclick="filterCategory('Horror')">
+          <span>👻</span>Horror
+        </button>
+        <button onclick="filterCategory('Drama')">
+          <span>🎭</span>Drama
+        </button>
+        <button onclick="filterCategory('Kids')">
+          <span>🧸</span>Kids
+        </button>
+        <button onclick="filterCategory('Animal')">
+          <span>🐻</span>Animal
+        </button>
+        <button onclick="filterCategory('Fantasy')">
+          <span>⭐</span>Fantasy
+        </button>
+      </div>
+    </section>
+
+    <!-- POPULAR -->
+    <section class="section">
+      <div class="section-heading">
+        <h2>🔥 Popular Episodes</h2>
+        <button onclick="showAllEpisodes('popular', this)">
+          See All <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="episode-list" id="popularEpisodes"></div>
+    </section>
+
+    <!-- TRENDING -->
+    <section class="section">
+      <div class="section-heading">
+        <h2>📈 Trending Now</h2>
+        <button onclick="showAllEpisodes('trending', this)">
+          See All <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="episode-list" id="trendingEpisodes"></div>
+    </section>
+
+    <!-- LATEST -->
+    <section class="section">
+      <div class="section-heading">
+        <h2>✨ Latest Episodes</h2>
+        <button onclick="showAllEpisodes('latest', this)">
+          See All <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="episode-list" id="latestEpisodes"></div>
+    </section>
+
+  </main>
+  
+  
+<!-- MY LIST PAGE -->
+<section id="myListPage" class="app-page hidden">
+  <div class="page-heading">
+    <h2>📚 My List</h2>
+    <p>Your saved episodes</p>
+  </div>
+
+  <div id="myListEpisodes" class="episode-list"></div>
+</section>
+
+<!-- PROFILE PAGE -->
+<section id="profilePage" class="app-page hidden">
+  <div class="profile-card">
+
+    
+<div class="profile-avatar" onclick="document.getElementById('profilePhotoInput').click()">
+  <img id="profilePhoto" src="" alt="Profile Picture" class="hidden">
+
+  <i id="profileDefaultIcon" class="fas fa-user"></i>
+</div>
+
+<input
+  type="file"
+  id="profilePhotoInput"
+  accept="image/*"
+  class="hidden"
+  onchange="uploadProfilePhoto(event)"
+>
+
+<button onclick="document.getElementById('profilePhotoInput').click()">
+  <i class="fas fa-camera"></i>
+  Change Photo
+</button>
+
+
+    <h2 id="profileName">Episode Reels User</h2>
+    <p id="profileMobile">Welcome to Episode Reels</p>
+    
+    
+<p id="profileUsername">@episodeuser</p>
+
+<p id="profileBio">
+  Welcome to my Episode Reels profile!
+</p>
+
+
+<div class="profile-stats">
+  <div class="stat-item">
+    <h3 id="followersCount">0</h3>
+    <p>Followers</p>
+  </div>
+
+  <div class="stat-item">
+    <h3 id="followingCount">0</h3>
+    <p>Following</p>
+  </div>
+
+  
+<div class="stat-item"
+  onclick="showMyVideos()"
+  style="cursor:pointer;">
+  <h3 id="myVideosCount">0</h3>
+  <p>My Videos</p>
+</div>
+
+
+
+
+    <button onclick="editProfile()">
+      <i class="fas fa-edit"></i>
+      Edit Profile
+    </button>
+  </div>
+
+  <div class="profile-menu">
+    <button onclick="showMyList()">
+      <i class="fas fa-bookmark"></i>
+      My List
+      <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <button onclick="showAdminDashboard()">
+      <i class="fas fa-user-shield"></i>
+      Admin Dashboard
+      <i class="fas fa-chevron-right"></i>
+    </button>
+
+    <button onclick="showMessage('Settings Coming Soon')">
+      <i class="fas fa-cog"></i>
+      Settings
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminPage" class="app-page hidden">
+  <div class="page-heading">
+    <h2>🛠 Admin Dashboard</h2>
+    <p>Manage Episode Reels</p>
+  </div>
+
+  <div class="admin-stats">
+    <div class="stat-card">
+      <i class="fas fa-film"></i>
+      <h2 id="adminTotalEpisodes">0</h2>
+      <p>Total Episodes</p>
+    </div>
+
+    <div class="stat-card">
+      <i class="fas fa-bookmark"></i>
+      <h2 id="adminSavedEpisodes">0</h2>
+      <p>Saved Episodes</p>
+    </div>
+  </div>
+
+  <button class="admin-upload-btn"
+    onclick="openUploadPanel()">
+    <i class="fas fa-cloud-upload-alt"></i>
+    Upload New Episode
+  </button>
+
+  <h3 class="admin-list-title">Manage Episodes</h3>
+
+  <div id="adminEpisodeList"></div>
+</section>
+
+  
+<!-- EPISODE DETAILS -->
+<div id="episodeDetails" class="details-overlay hidden">
+  <div class="details-box">
+
+    <button class="close-details"
+      onclick="closeDetails()">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <img id="detailsImage" src="" alt="Episode">
+
+    <div class="details-content">
+      <span id="detailsEpisode" class="tag">
+        EPISODE 01
+      </span>
+
+      <h2 id="detailsTitle">Episode Title</h2>
+
+      <p id="detailsDescription">
+        Enjoy this amazing episode.
+      </p>
+
+      <div class="details-meta">
+        <span id="detailsDuration">3:12</span>
+        <span id="detailsLanguage">Hindi</span>
+        <span id="detailsCategory">Comedy</span>
+      </div>
+
+      <button class="details-play"
+        onclick="playSelectedEpisode()">
+        <i class="fas fa-play"></i>
+        Play Episode
+      </button>
+
+      <button class="details-list"
+        onclick="toggleMyList()">
+        <i class="fas fa-bookmark"></i>
+        <span id="listButtonText">Add to My List</span>
+      </button>
+
+      <h3>More Episodes</h3>
+      <div id="moreEpisodes" class="more-episodes"></div>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO PLAYER -->
+<div id="videoPlayer" class="player-overlay hidden">
+  <div class="player-header">
+    <button onclick="closePlayer()">
+      <i class="fas fa-arrow-left"></i>
+    </button>
+
+    <div>
+      <h3 id="playerTitle">Episode</h3>
+      <p>Episode Reels</p>
+    </div>
+  </div>
+
+  <div class="video-container">
+    <video id="episodeVideo"
+      controls
+      playsinline
+      preload="metadata">
+    </video>
+  </div>
+
+  <div class="player-bottom">
+    <h3 id="playerEpisodeName">Episode Name</h3>
+
+    <p>Enjoy your favorite episode</p>
+
+    <button class="next-episode-btn"
+      onclick="playNextEpisode()">
+      Next Episode
+      <i class="fas fa-forward"></i>
+    </button>
+  </div>
+</div>
+
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-item active"
+      onclick="changeNav(this,'Home')">
+      <i class="fas fa-house"></i>
+      <span>Home</span>
+    </button>
+
+    <button class="nav-item"
+      onclick="changeNav(this,'Shorts')">
+      <i class="fas fa-circle-play"></i>
+      <span>Shorts</span>
+    </button>
+
+    <button class="nav-item"
+      onclick="changeNav(this,'Premium')">
+      <i class="fas fa-crown"></i>
+      <span>Premium</span>
+    </button>
+
+    <button class="nav-item"
+      onclick="changeNav(this,'My List')">
+      <i class="far fa-bookmark"></i>
+      <span>My List</span>
+    </button>
+
+    <button class="nav-item"
+      onclick="changeNav(this,'Profile')">
+      <i class="far fa-user"></i>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
+<script src="./firebase.js"></script>
+<script src="./render.js"></script>
+
+</body>
+</html>
